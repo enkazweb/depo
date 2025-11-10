@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metro Güzergah Koordinat Hesaplama</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Metro Güzergah Koordinat Hesaplama</h1>
+        
+        <div class="file-upload">
+            <h2>Güzergah Dosyası Yükle</h2>
+            <input type="file" id="routeFile" accept=".txt">
+            <div id="routeInfo" class="route-info"></div>
+        </div>
+
+        <div class="calculation-form">
+            <h2>Koordinat Hesaplama</h2>
+            <div class="form-group">
+                <label for="distance">Mesafe (m):</label>
+                <input type="number" id="distance" step="0.001" required>
+            </div>
+            <div class="form-group">
+                <label for="offset">Ofset (m):</label>
+                <input type="number" id="offset" step="0.001" required>
+            </div>
+            <div class="form-group">
+                <label for="vertical">Z (m):</label>
+                <input type="number" id="vertical" step="0.001" placeholder="Opsiyonel">
+            </div>
+            <button onclick="calculateCoordinates()">Hesapla</button>
+        </div>
+
+        <div class="results">
+            <h2>Sonuçlar</h2>
+            <div class="coordinates-container">
+                <div class="coordinate-group">
+                    <h3>Eksen Koordinatları</h3>
+                    <div id="axisCoordinates">
+                        <p>X Koordinatı: <span id="axisXCoord">-</span></p>
+                        <p>Y Koordinatı: <span id="axisYCoord">-</span></p>
+                        <p>Z Koordinatı: <span id="axisZCoord">-</span></p>
+                    </div>
+                </div>
+                <div class="coordinate-group">
+                    <h3>Ofset Koordinatları</h3>
+                    <div id="offsetCoordinates">
+                        <p>X Koordinatı: <span id="offsetXCoord">-</span></p>
+                        <p>Y Koordinatı: <span id="offsetYCoord">-</span></p>
+                        <p>Z Koordinatı: <span id="offsetZCoord">-</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="coordinates-list">
+                <h3>Hesaplanan Koordinatlar</h3>
+                <div id="coordinatesList"></div>
+            </div>
+            <div class="export-section">
+                <button onclick="exportCoordinates()" class="export-button">Güzergah Dosyasını Dışa Aktar</button>
+            </div>
+            <div class="route-visualization">
+                <h3>Güzergah Görselleştirmesi</h3>
+                <canvas id="routeCanvas" width="800" height="400"></canvas>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html> 
